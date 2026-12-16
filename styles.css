@@ -1,0 +1,201 @@
+﻿:root{--navy:#071d3a;--blue:#1664c0;--teal:#08a6a0;--sky:#dff3ff;--mint:#e9fbf8;--amber:#f4b340;--ink:#172033;--muted:#64748b;--line:#dbe6f0;--soft:#f5f9fd;--white:#fff;--shadow:0 18px 50px rgba(7,29,58,.14)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.6}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}img{max-width:100%;display:block}.site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(219,230,240,.86)}.navbar{width:min(1180px,calc(100% - 32px));height:76px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:10px;font-size:1.08rem;font-weight:900;color:var(--navy);white-space:nowrap}.brand img{width:40px;height:40px}.nav-links{display:flex;align-items:center;gap:22px;color:#314057;font-size:.94rem;font-weight:700}.nav-links a:hover,.nav-links a.active{color:var(--teal)}.menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:8px;background:var(--white);place-content:center;gap:5px}.menu-toggle span{width:20px;height:2px;background:var(--navy);display:block}.nav-cta,.primary-btn,.secondary-btn,.form-card button,.quick-quote button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-weight:900;border:0;cursor:pointer}.nav-cta,.primary-btn,.form-card button,.quick-quote button{background:var(--amber);color:#172033;padding:0 20px;box-shadow:0 12px 28px rgba(244,179,64,.28)}.secondary-btn{background:var(--white);color:var(--navy);padding:0 20px;border:1px solid rgba(255,255,255,.7)}
+.hero{position:relative;min-height:86vh;display:grid;align-items:center;overflow:hidden;background:var(--navy)}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(7,29,58,.96) 0%,rgba(7,29,58,.82) 43%,rgba(7,29,58,.14) 76%),url("assets/insurance-hero.png");background-size:cover;background-position:center}.hero-inner{position:relative;width:min(1180px,calc(100% - 32px));margin:0 auto;padding:90px 0 70px;color:var(--white)}.hero-copy{max-width:720px}.eyebrow{margin:0 0 12px;color:var(--teal);font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:0}.hero .eyebrow,.page-hero .eyebrow,.cta-band .eyebrow{color:#92f2e8}h1,h2,h3,p{margin-top:0}h1{margin-bottom:22px;max-width:760px;font-size:clamp(2.55rem,6vw,5.35rem);line-height:.98;letter-spacing:0}h2{margin-bottom:16px;color:var(--navy);font-size:clamp(1.95rem,4vw,3.15rem);line-height:1.08;letter-spacing:0}h3{color:var(--navy);line-height:1.2;margin-bottom:10px}.lead,.section-heading p,.page-hero p{color:var(--muted);font-size:1.06rem}.hero .lead,.page-hero p{color:rgba(255,255,255,.82);max-width:650px}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 34px}.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:840px}.hero-stats div{min-height:104px;padding:18px;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px)}.hero-stats strong{display:block;font-size:1.55rem}.hero-stats span{color:rgba(255,255,255,.74);font-size:.9rem}
+.quick-quote{position:relative;z-index:4;width:min(1100px,calc(100% - 32px));margin:-42px auto 0;padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--white);box-shadow:var(--shadow)}.quick-quote form{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:14px;align-items:end}label{display:grid;gap:8px;color:#39485d;font-size:.88rem;font-weight:800}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:13px 14px;color:var(--ink);background:var(--white);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(8,166,160,.13)}.section{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:88px 0}.section-heading{max-width:780px;margin-bottom:38px}.center-heading{text-align:center;margin-inline:auto}.plan-grid,.value-grid,.claim-grid,.contact-grid{display:grid;gap:18px}.plan-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.card,.plan-card,.value-card,.claim-card,.contact-card{border:1px solid var(--line);border-radius:8px;background:var(--white);box-shadow:0 12px 34px rgba(7,29,58,.06)}.plan-card{min-height:274px;padding:24px;display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.plan-card:hover{transform:translateY(-4px);border-color:rgba(8,166,160,.42);box-shadow:var(--shadow)}.plan-icon{width:44px;height:44px;display:grid;place-items:center;margin-bottom:16px;border-radius:8px;background:linear-gradient(135deg,var(--mint),var(--sky));color:var(--navy);font-weight:900}.plan-card p,.claim-card p,.value-card p,.contact-card p{color:var(--muted)}.plan-card a{margin-top:auto;color:var(--blue);font-weight:900}.visual-band{background:linear-gradient(135deg,#edf9ff 0%,#f5fffc 52%,#fff6e6 100%);border-block:1px solid var(--line)}.visual-inner{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:82px 0;display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}.visual-image{min-height:430px;border-radius:8px;background-image:linear-gradient(180deg,rgba(7,29,58,.05),rgba(7,29,58,.18)),url("assets/insurance-services-banner.png");background-size:cover;background-position:center;box-shadow:var(--shadow)}.check-list{padding:0;margin:24px 0 0;list-style:none;display:grid;gap:12px}.check-list li{color:var(--muted);display:flex;gap:10px}.check-list li:before{content:"✓";color:var(--teal);font-weight:900}.value-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.value-card{padding:26px;min-height:214px}.value-card strong{color:var(--blue);font-size:1.75rem}
+.page-hero{background:radial-gradient(circle at 85% 20%,rgba(8,166,160,.26),transparent 28%),linear-gradient(135deg,var(--navy),#102d55 58%,#073f57);color:var(--white)}.page-hero-inner{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:76px 0 66px}.page-hero h1{font-size:clamp(2.3rem,5vw,4.5rem)}.two-column{display:grid;grid-template-columns:.92fr 1.08fr;gap:38px;align-items:start}.side-panel{position:sticky;top:96px;padding:28px;border-radius:8px;background:var(--navy);color:var(--white);box-shadow:var(--shadow)}.side-panel h2,.side-panel h3{color:var(--white)}.side-panel p{color:rgba(255,255,255,.74)}.claim-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.claim-card{padding:26px}.claim-card span{display:inline-block;margin-bottom:14px;color:var(--teal);font-weight:900}.timeline{display:grid;gap:16px}.timeline article{display:grid;grid-template-columns:70px 1fr;gap:18px;padding:22px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}.timeline strong{color:var(--blue);font-size:1.2rem}.cta-band{background:var(--navy);color:var(--white)}.cta-inner{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:76px 0;display:flex;align-items:center;justify-content:space-between;gap:28px}.cta-inner h2{color:var(--white);max-width:720px}.cta-inner p{color:rgba(255,255,255,.74);max-width:640px}.form-section{width:min(980px,calc(100% - 32px));margin:0 auto;padding:82px 0}.form-card{padding:30px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.form-card textarea{resize:vertical}.form-card button{width:100%;margin-top:18px}.form-note{margin:14px 0 0;color:var(--muted);text-align:center;font-size:.88rem}.contact-grid{grid-template-columns:.9fr 1.1fr;align-items:start}.contact-card{padding:26px}.contact-stack{display:grid;gap:16px}.footer{border-top:1px solid var(--line);background:#fbfdff}.footer-inner{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:34px 0;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;color:var(--muted)}.footer p{margin:12px 0 0;max-width:500px}.footer h3{font-size:1rem;margin-bottom:12px}.footer-links{display:grid;gap:8px;color:#34445c;font-weight:700}.small-print{border-top:1px solid var(--line);padding:16px max(16px,calc((100vw - 1180px)/2));color:var(--muted);font-size:.86rem}
+@media (max-width:980px){.menu-toggle{display:grid}.nav-links{position:absolute;top:76px;left:16px;right:16px;display:none;flex-direction:column;align-items:stretch;gap:0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--white);box-shadow:var(--shadow)}.nav-links.open{display:flex}.nav-links a{padding:13px 12px}.quick-quote form,.visual-inner,.two-column,.contact-grid{grid-template-columns:1fr}.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-stats,.value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.side-panel{position:static}.cta-inner{display:grid}}
+@media (max-width:640px){.navbar{height:68px}.nav-links{top:68px}.hero-inner{padding:64px 0 54px}.hero:before{background-image:linear-gradient(90deg,rgba(7,29,58,.95),rgba(7,29,58,.68)),url("assets/insurance-hero.png")}h1{font-size:2.5rem}.section,.form-section{padding:62px 0}.quick-quote{width:100%;margin-top:0;border-radius:0;border-left:0;border-right:0}.plan-grid,.hero-stats,.value-grid,.claim-grid,.form-row,.timeline article,.footer-inner{grid-template-columns:1fr}.visual-image{min-height:280px}}
+
+/* Professional content expansion */
+.icon-badge, .plan-icon {
+  color: var(--blue);
+}
+.icon-badge svg, .plan-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--teal);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: .78rem;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.feature-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  padding: 24px;
+  box-shadow: 0 12px 34px rgba(7,29,58,.06);
+}
+.feature-card .icon-badge, .contact-card .icon-badge {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--mint), var(--sky));
+  margin-bottom: 16px;
+}
+.feature-card p, .prose p, .faq-card p, .media-copy p { color: var(--muted); }
+.media-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 34px;
+  align-items: center;
+}
+.media-card {
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.media-card img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+}
+.media-copy {
+  display: grid;
+  gap: 18px;
+}
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.badge-list li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+  color: #34445c;
+  background: var(--white);
+  font-size: .9rem;
+  font-weight: 800;
+}
+.plan-card ul, .claim-card ul, .feature-card ul {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+.plan-card li, .claim-card li, .feature-card li { margin-bottom: 7px; }
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.faq-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  padding: 22px;
+}
+.process-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.process-strip article {
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--white);
+  padding: 22px;
+}
+.process-strip h3 { color: var(--white); }
+.process-strip p { color: rgba(255,255,255,.72); }
+.process-strip strong { color: var(--amber); display: block; margin-bottom: 12px; }
+.image-cover-service { background-image: linear-gradient(180deg,rgba(7,29,58,.05),rgba(7,29,58,.18)),url("assets/insurance-services-banner.png"); }
+.image-cover-claims { background-image: linear-gradient(180deg,rgba(7,29,58,.05),rgba(7,29,58,.18)),url("assets/claims-support.png"); }
+.mini-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.mini-stat {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  background: var(--white);
+}
+.mini-stat strong { color: var(--blue); font-size: 1.65rem; display: block; }
+.quote-box {
+  border-left: 4px solid var(--amber);
+  background: #fff9ee;
+  border-radius: 8px;
+  padding: 22px;
+  color: #35445a;
+}
+@media (max-width:980px){
+  .content-grid, .media-grid, .faq-grid, .process-strip { grid-template-columns: 1fr; }
+  .media-card img { height: 340px; }
+}
+@media (max-width:640px){
+  .mini-stat-grid { grid-template-columns: 1fr; }
+  .media-card img { height: 260px; }
+}
+.claim-card span svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+.contact-card strong {
+  color: var(--navy);
+}
+.form-card .lead {
+  margin-bottom: 20px;
+}
+
+/* Plan page redesign */
+.plan-page{background:linear-gradient(180deg,#f4f8fc 0%,#ffffff 30%,#f6fafc 100%)}
+.plan-page .page-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#06182f 0%,#0c2f57 48%,#0b6671 100%);border-bottom:1px solid rgba(255,255,255,.08)}
+.plan-page .page-hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(120deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.03) 38%,transparent 38%),url("assets/insurance-services-banner.png");background-size:cover;background-position:center;opacity:.24}
+.plan-page .page-hero-inner{position:relative}
+.plan-page .page-hero h1{max-width:700px}
+.plan-page .page-hero p{max-width:680px;color:rgba(255,255,255,.82)}
+.plan-page .section-heading{position:relative;padding-bottom:18px}
+.plan-page .section-heading:after{content:"";position:absolute;left:0;bottom:0;width:76px;height:4px;border-radius:999px;background:var(--amber)}
+.plan-page .plan-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plan-page .plan-card{background:linear-gradient(180deg,#fff 0%,#f8fcff 100%);border-top:4px solid rgba(8,166,160,.28)}
+.plan-page .plan-card:hover{border-top-color:var(--teal)}
+.plan-page .feature-card{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#f9fcff 100%)}
+.plan-page .feature-card:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--blue))}
+.plan-page .faq-card{background:#fff;border-left:4px solid rgba(8,166,160,.4)}
+.plan-page .cta-band{background:linear-gradient(135deg,#04162d 0%,#0a335d 55%,#0b6671 100%)}
+.plan-page .cta-inner{padding:76px 0}
+.plan-page .cta-band .primary-btn{background:var(--amber);color:#172033}
+@media (max-width:980px){.plan-page .plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.plan-page .plan-grid{grid-template-columns:1fr}}
+.plan-page .page-hero-inner{padding:88px 0 78px}
+.plan-page .page-hero .eyebrow{color:#9df1ea}
+.plan-page .page-hero h1{font-size:clamp(2.45rem,5vw,4.55rem);letter-spacing:0}
+.plan-page .faq-grid{gap:18px}
+.plan-page .faq-card{box-shadow:0 12px 34px rgba(7,29,58,.06)}
+.plan-page .section:first-of-type{padding-top:72px}
+.plan-page .page-hero:before{pointer-events:none}
+.plan-page .page-hero-inner{position:relative;z-index:1}
+
+/* Insurance plans dropdown */
+.nav-dropdown{position:relative;display:flex;align-items:center;gap:6px}
+.nav-dropdown > a{padding:10px 0}
+.nav-dropdown-toggle{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--white);cursor:pointer;flex:0 0 auto;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.nav-dropdown-toggle:hover,.nav-dropdown-toggle:focus-visible{border-color:var(--teal);background:var(--soft)}
+.nav-dropdown-toggle span{width:8px;height:8px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg);display:block;margin-top:-3px;transition:transform .18s ease,margin-top .18s ease}
+.nav-dropdown-menu{position:absolute;top:calc(100% + 10px);left:0;min-width:220px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--white);box-shadow:var(--shadow);display:none;z-index:40}
+.nav-dropdown-menu a{display:block;padding:11px 12px;border-radius:8px;color:#34445c;font-weight:800}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a.active{background:var(--soft);color:var(--teal)}
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu,.nav-dropdown.open .nav-dropdown-menu{display:grid}
+.nav-dropdown.open .nav-dropdown-toggle span{transform:rotate(-135deg);margin-top:3px}
+@media (max-width:980px){.nav-dropdown{width:100%;flex-wrap:wrap;justify-content:space-between}.nav-dropdown > a{padding:13px 12px;flex:1}.nav-dropdown-toggle{margin-right:2px}.nav-dropdown-menu{position:static;min-width:0;width:100%;padding:0;border:0;box-shadow:none;background:transparent;display:none}.nav-dropdown-menu a{margin-left:12px;background:var(--soft);border:1px solid var(--line)}.nav-dropdown.open .nav-dropdown-menu{display:grid}.nav-dropdown:hover .nav-dropdown-menu{display:none}}

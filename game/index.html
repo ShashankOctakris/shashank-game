@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maze Puzzle</title>
+
+<!-- CrazyGames HTML5 SDK v3 -->
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#eef4ff;color:#172554;min-height:100vh;padding:16px}
+button{font-family:inherit;cursor:pointer;transition:.2s}
+button:active{transform:scale(.97)}
+button:disabled{cursor:not-allowed;opacity:.6}
+.screen{display:none;width:100%;min-height:92vh;align-items:center;justify-content:center}
+.screen.active{display:flex}
+
+/* Splash */
+.splash-card{width:100%;max-width:520px;min-height:570px;border-radius:25px;background:linear-gradient(145deg,#172554,#2563eb);color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px 25px;box-shadow:0 20px 50px #1e40af40}
+.game-icon{font-size:85px;margin-bottom:25px}
+.splash-card h1{font-size:38px;margin-bottom:12px}
+.splash-card p{color:#dbeafe;line-height:1.7;margin-bottom:35px}
+.primary-btn{width:100%;max-width:250px;background:white;color:#1d4ed8;border:0;padding:16px 25px;border-radius:14px;font-size:17px;font-weight:bold}
+.primary-btn:hover{transform:translateY(-3px)}
+
+/* Levels */
+.levels-container{width:100%;max-width:650px;background:white;border-radius:22px;padding:25px;box-shadow:0 12px 40px #1e40af20}
+.level-header{text-align:center;margin-bottom:24px}
+.level-header h1{font-size:28px;margin-bottom:8px}
+.level-header p{color:#64748b;font-size:14px}
+.progress-card{background:#eff6ff;border-radius:14px;padding:16px;margin-bottom:22px}
+.progress-top{display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;font-weight:bold}
+.progress-bar{height:9px;background:#dbeafe;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;background:#2563eb;width:0%;transition:.3s}
+.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin-bottom:25px}
+.level-item{border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;min-height:75px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;color:#334155}
+.level-item .number{font-size:22px;font-weight:bold}
+.level-item small{font-size:9px;font-weight:bold}
+.level-item.current{background:#2563eb;color:white;border-color:#2563eb}
+.level-item.completed{background:#dcfce7;color:#166534;border-color:#86efac}
+.level-item.locked{opacity:.45;cursor:not-allowed}
+.level-item:not(:disabled):hover{border-color:#2563eb;transform:translateY(-2px)}
+.level-item.selected{outline:3px solid #93c5fd;outline-offset:2px}
+.play-btn{width:100%;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;padding:17px;border:0;border-radius:13px;font-size:17px;font-weight:bold}
+.back-btn{background:transparent;color:#64748b;border:0;padding:12px;margin-top:8px;width:100%}
+
+/* Game */
+.game-container{width:100%;max-width:650px;background:white;border-radius:22px;overflow:hidden;box-shadow:0 12px 40px #1e40af20}
+.header{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;padding:22px;text-align:center}
+.header h1{font-size:27px;margin-bottom:5px}
+.header p{font-size:13px;opacity:.9}
+.game-content{padding:20px}
+.level-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.level-info h2{font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:#f1f5ff;padding:14px;border-radius:12px;text-align:center}
+.stat-card span{display:block;color:#64748b;font-size:12px;margin-bottom:5px}
+.stat-card strong{font-size:22px;color:#1d4ed8}
+.maze-wrapper{background:#f8fafc;border:2px solid #dbeafe;border-radius:16px;padding:10px;display:flex;justify-content:center;align-items:center}
+canvas{width:100%;max-width:430px;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.message{text-align:center;min-height:22px;margin:15px 0;color:#2563eb;font-size:14px;font-weight:bold}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tool-btn,.restart-btn{border:0;border-radius:10px;padding:12px 8px;font-size:13px;font-weight:bold}
+.tool-btn{background:#e0eaff;color:#1d4ed8}
+.restart-btn{background:#fee2e2;color:#dc2626}
+.gesture-info{text-align:center;color:#64748b;font-size:12px;line-height:1.6;margin-top:16px}
+.game-navigation{display:flex;gap:10px;margin-top:18px}
+.game-navigation button{flex:1;padding:12px;border:0;border-radius:10px;background:#e0eaff;color:#1d4ed8;font-weight:bold}
+.footer{background:#f8fafc;text-align:center;padding:14px;color:#64748b;font-size:12px}
+
+/* Completion popup */
+.popup-overlay{position:fixed;inset:0;background:#0f172aaa;display:none;justify-content:center;align-items:center;padding:20px;z-index:10}
+.popup{background:white;padding:30px;width:100%;max-width:340px;border-radius:20px;text-align:center}
+.popup h2{color:#16a34a;margin-bottom:12px}
+.popup p{color:#64748b;margin-bottom:20px;line-height:1.5}
+.popup button{background:#2563eb;color:white;width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold}
+
+@media(max-width:480px){
+ body{padding:10px}
+ .levels-container{padding:17px}
+ .level-grid{gap:7px}
+ .level-item{min-height:62px}
+ .level-item .number{font-size:19px}
+ .game-content{padding:14px}
+ .splash-card{min-height:520px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH SCREEN -->
+<section class="screen active" id="splashScreen">
+ <div class="splash-card">
+  <div class="game-icon">🧩</div>
+  <h1>MAZE PUZZLE</h1>
+  <p>Challenge your mind.<br>Find your path and escape the maze!</p>
+  <button type="button" class="primary-btn" id="startButton" disabled>LOADING...</button>
+ </div>
+</section>
+
+<!-- LEVEL SELECTION -->
+<section class="screen" id="levelsScreen">
+ <div class="levels-container">
+  <div class="level-header">
+   <h1>Choose Your Level</h1>
+   <p>Select a level and start your adventure.</p>
+  </div>
+
+  <div class="progress-card">
+   <div class="progress-top">
+    <span>YOUR PROGRESS</span>
+    <span id="progressText">0 / 20</span>
+   </div>
+   <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+   </div>
+  </div>
+
+  <div class="level-grid" id="allLevels"></div>
+  <button type="button" class="play-btn" id="playButton">▶ PLAY LEVEL 1</button>
+  <button type="button" class="back-btn" id="backButton">← Back to Home</button>
+ </div>
+</section>
+
+<!-- GAME SCREEN -->
+<section class="screen" id="gameScreen">
+ <div class="game-container">
+  <header class="header">
+   <h1>🧩 Maze Puzzle</h1>
+   <p>Find your way to the exit!</p>
+  </header>
+
+  <main class="game-content">
+   <div class="level-info">
+    <h2 id="levelTitle">Level 1</h2>
+   </div>
+
+   <div class="stats">
+    <div class="stat-card">
+     <span>YOUR SCORE</span>
+     <strong id="score">0</strong>
+    </div>
+    <div class="stat-card">
+     <span>HINTS LEFT</span>
+     <strong id="hints">3</strong>
+    </div>
+   </div>
+
+   <div class="maze-wrapper">
+    <canvas id="mazeCanvas"></canvas>
+   </div>
+
+   <div class="message" id="message">Reach the blue exit!</div>
+
+   <div class="tools">
+    <button type="button" class="tool-btn" id="hintBtn">💡 Hint</button>
+    <button type="button" class="tool-btn" id="undoBtn">↩ Undo</button>
+    <button type="button" class="restart-btn" id="restartBtn">⟳ Restart</button>
+   </div>
+
+   <div class="gesture-info">
+    Swipe on the maze to move your player.<br>
+    Desktop: Arrow Keys or W, A, S, D
+   </div>
+
+   <div class="game-navigation">
+    <button type="button" id="levelsBackButton">☰ Levels</button>
+    <button type="button" id="restartGameButton">⟳ New Maze</button>
+   </div>
+  </main>
+
+  <footer class="footer">Complete the maze and unlock new levels!</footer>
+ </div>
+</section>
+
+<!-- COMPLETION POPUP -->
+<div class="popup-overlay" id="popup">
+ <div class="popup">
+  <h2>🎉 Level Completed!</h2>
+  <p id="popupText"></p>
+  <button type="button" id="continueButton">CONTINUE →</button>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+/* =====================================
+   GAME CONSTANTS AND STATE
+===================================== */
+
+const MAX_LEVEL = 20;
+const STORAGE_KEY = "mazePuzzleProgress";
+
+let selectedLevel = 1;
+let currentLevel = 1;
+let unlockedLevel = 1;
+let completedLevels = [];
+let score = 0;
+let hints = 3;
+
+let maze = [];
+let mazeSize = 8;
+let cellSize = 34;
+
+let player = {};
+let exit = {};
+let history = [];
+let solution = [];
+
+let moving = false;
+let completed = false;
+let animationFrame = null;
+
+let crazySdkReady = false;
+let crazySdkEnvironment = "unavailable";
+let gameplayIsActive = false;
+let initialLoadingStarted = false;
+let initialLoadingFinished = false;
+
+const canvas = document.getElementById("mazeCanvas");
+const ctx = canvas.getContext("2d");
+
+const screens = {
+ splash: document.getElementById("splashScreen"),
+ levels: document.getElementById("levelsScreen"),
+ game: document.getElementById("gameScreen")
+};
+
+/* =====================================
+   SAFE SDK HELPERS
+===================================== */
+
+function getCrazySDK(){
+ return window.CrazyGames && window.CrazyGames.SDK
+  ? window.CrazyGames.SDK
+  : null;
+}
+
+function sdkLog(message,error){
+ if(error){
+  console.warn("[Maze Puzzle SDK] "+message,error);
+ }else{
+  console.info("[Maze Puzzle SDK] "+message);
+ }
+}
+
+async function initializeCrazyGamesSDK(){
+ try{
+  const sdk = getCrazySDK();
+
+  if(!sdk){
+   sdkLog("SDK unavailable. Local storage fallback will be used.");
+   return false;
+  }
+
+  // SDK must be initialized before any module is used.
+  await sdk.init();
+
+  crazySdkEnvironment = sdk.environment || "unknown";
+
+  if(!sdk.game){
+   sdkLog("Game module unavailable.");
+   return false;
+  }
+
+  crazySdkReady = true;
+
+  sdkLog("SDK initialized. Environment: "+crazySdkEnvironment);
+
+  return true;
+
+ }catch(error){
+  crazySdkReady = false;
+  crazySdkEnvironment = "disabled";
+
+  sdkLog("SDK initialization failed. Local mode will be used.",error);
+
+  return false;
+ }
+}
+
+/* =====================================
+   CRAZYGAMES LOADING EVENTS
+===================================== */
+
+function crazyLoadingStart(){
+ if(!crazySdkReady || initialLoadingStarted) return;
+
+ try{
+  window.CrazyGames.SDK.game.loadingStart();
+  initialLoadingStarted = true;
+  sdkLog("Loading started.");
+ }catch(error){
+  sdkLog("Loading start event failed.",error);
+ }
+}
+
+function crazyLoadingStop(){
+ if(!crazySdkReady || !initialLoadingStarted || initialLoadingFinished) return;
+
+ try{
+  window.CrazyGames.SDK.game.loadingStop();
+  initialLoadingFinished = true;
+  sdkLog("Initial loading finished.");
+ }catch(error){
+  sdkLog("Loading stop event failed.",error);
+ }
+}
+
+/* =====================================
+   CRAZYGAMES GAMEPLAY EVENTS
+===================================== */
+
+function crazyGameplayStart(){
+ if(!crazySdkReady || gameplayIsActive) return;
+
+ try{
+  window.CrazyGames.SDK.game.gameplayStart();
+  gameplayIsActive = true;
+  sdkLog("Gameplay started.");
+ }catch(error){
+  sdkLog("Gameplay start event failed.",error);
+ }
+}
+
+function crazyGameplayStop(){
+ if(!crazySdkReady || !gameplayIsActive) return;
+
+ try{
+  window.CrazyGames.SDK.game.gameplayStop();
+  gameplayIsActive = false;
+  sdkLog("Gameplay stopped.");
+ }catch(error){
+  sdkLog("Gameplay stop event failed.",error);
+ }
+}
+
+/* =====================================
+   PROGRESS STORAGE
+   CrazyGames Data Module is used when
+   SDK is available. localStorage is
+   only the fallback outside SDK mode.
+===================================== */
+
+function getLocalProgress(){
+ try{
+  return localStorage.getItem(STORAGE_KEY);
+ }catch(error){
+  sdkLog("Local progress read failed.",error);
+  return null;
+ }
+}
+
+function loadSavedProgress(){
+ let rawSaved = null;
+
+ if(crazySdkReady){
+  try{
+   const sdkData = window.CrazyGames.SDK.data;
+
+   if(!sdkData){
+    throw new Error("CrazyGames Data Module is unavailable.");
+   }
+
+   rawSaved = sdkData.getItem(STORAGE_KEY);
+
+   // One-time migration from the previous localStorage version.
+   if(rawSaved === null){
+    const previousSave = getLocalProgress();
+
+    if(previousSave){
+     try{
+      sdkData.setItem(STORAGE_KEY,previousSave);
+      rawSaved = previousSave;
+      localStorage.removeItem(STORAGE_KEY);
+      sdkLog("Previous progress migrated to CrazyGames Data Module.");
+     }catch(migrationError){
+      sdkLog("Progress migration failed.",migrationError);
+     }
+    }
+   }
+
+  }catch(error){
+   sdkLog("Data Module read failed.",error);
+  }
+ }else{
+  rawSaved = getLocalProgress();
+ }
+
+ if(!rawSaved) return;
+
+ try{
+  const saved = JSON.parse(rawSaved);
+
+  if(!saved || typeof saved !== "object") return;
+
+  score = Number.isFinite(saved.score)
+   ? Math.max(0,saved.score)
+   : 0;
+
+  unlockedLevel = Number.isInteger(saved.unlockedLevel)
+   ? Math.min(MAX_LEVEL,Math.max(1,saved.unlockedLevel))
+   : 1;
+
+  completedLevels = Array.isArray(saved.completedLevels)
+   ? [...new Set(saved.completedLevels.filter(level =>
+      Number.isInteger(level) &&
+      level >= 1 &&
+      level <= MAX_LEVEL
+     ))]
+   : [];
+
+  sdkLog("Saved progress loaded.");
+
+ }catch(error){
+  sdkLog("Saved progress could not be parsed.",error);
+ }
+}
+
+function saveProgress(){
+ const progress = JSON.stringify({
+  score,
+  unlockedLevel,
+  completedLevels
+ });
+
+ if(crazySdkReady){
+  try{
+   const sdkData = window.CrazyGames.SDK.data;
+
+   if(!sdkData){
+    throw new Error("CrazyGames Data Module is unavailable.");
+   }
+
+   sdkData.setItem(STORAGE_KEY,progress);
+   sdkLog("Progress saved using CrazyGames Data Module.");
+   return;
+
+  }catch(error){
+   sdkLog("CrazyGames Data Module save failed.",error);
+   return;
+  }
+ }
+
+ // Local development fallback only.
+ try{
+  localStorage.setItem(STORAGE_KEY,progress);
+ }catch(error){
+  sdkLog("Local progress could not be saved.",error);
+ }
+}
+
+/* =====================================
+   SCREEN NAVIGATION
+===================================== */
+
+function showScreen(name){
+ Object.values(screens).forEach(screen=>{
+  screen.classList.remove("active");
+ });
+
+ if(!screens[name]){
+  console.error("Screen not found:",name);
+  return;
+ }
+
+ screens[name].classList.add("active");
+
+ window.scrollTo({
+  top:0,
+  behavior:"auto"
+ });
+}
+
+function openLevels(){
+ crazyGameplayStop();
+ renderLevels();
+ showScreen("levels");
+}
+
+function openHome(){
+ crazyGameplayStop();
+ showScreen("splash");
+}
+
+function openGame(){
+ currentLevel = selectedLevel;
+ hints = 3;
+
+ showScreen("game");
+ generateMaze();
+
+ // First gameplayStart is called when the player
+ // actually enters the playable maze, not on the splash screen.
+ crazyGameplayStart();
+}
+
+/* =====================================
+   LEVEL SELECTION
+===================================== */
+
+function createLevelButton(level){
+ const button = document.createElement("button");
+
+ button.type = "button";
+ button.className = "level-item";
+
+ const number = document.createElement("span");
+ number.className = "number";
+ number.textContent = level;
+
+ const label = document.createElement("small");
+
+ if(completedLevels.includes(level)){
+  button.classList.add("completed");
+  label.textContent = "✓ DONE";
+
+ }else if(level === unlockedLevel){
+  button.classList.add("current");
+  label.textContent = "CURRENT";
+
+ }else if(level < unlockedLevel){
+  label.textContent = "UNLOCKED";
+
+ }else{
+  button.classList.add("locked");
+  button.disabled = true;
+  label.textContent = "🔒 LOCKED";
+ }
+
+ if(level === selectedLevel){
+  button.classList.add("selected");
+ }
+
+ button.append(number,label);
+
+ button.addEventListener("click",()=>{
+  if(level > unlockedLevel) return;
+
+  selectedLevel = level;
+  renderLevels();
+ });
+
+ return button;
+}
+
+function renderLevels(){
+ const grid = document.getElementById("allLevels");
+
+ grid.innerHTML = "";
+
+ for(let level=1;level<=MAX_LEVEL;level++){
+  grid.appendChild(createLevelButton(level));
+ }
+
+ document.getElementById("progressText").textContent =
+  completedLevels.length+" / "+MAX_LEVEL;
+
+ document.getElementById("progressFill").style.width =
+  (completedLevels.length/MAX_LEVEL*100)+"%";
+
+ document.getElementById("playButton").textContent =
+  "▶ PLAY LEVEL "+selectedLevel;
+}
+
+/* =====================================
+   MAZE SIZE
+===================================== */
+
+function getMazeSize(level){
+ if(level<=5) return 8;
+ if(level<=10) return 10;
+ return 14;
+}
+
+function createCell(x,y){
+ return {
+  x,
+  y,
+  visited:false,
+  walls:{
+   top:true,
+   right:true,
+   bottom:true,
+   left:true
+  }
+ };
+}
+
+const directions = {
+ up:{x:0,y:-1,wall:"top"},
+ down:{x:0,y:1,wall:"bottom"},
+ left:{x:-1,y:0,wall:"left"},
+ right:{x:1,y:0,wall:"right"}
+};
+
+/* =====================================
+   RANDOM MAZE GENERATION
+===================================== */
+
+function generateMaze(){
+
+ if(animationFrame !== null){
+  cancelAnimationFrame(animationFrame);
+  animationFrame = null;
+ }
+
+ mazeSize = getMazeSize(currentLevel);
+
+ cellSize = mazeSize === 8
+  ? 42
+  : mazeSize === 10
+   ? 36
+   : 30;
+
+ canvas.width = mazeSize*cellSize;
+ canvas.height = mazeSize*cellSize;
+
+ maze = [];
+
+ for(let y=0;y<mazeSize;y++){
+  const row = [];
+
+  for(let x=0;x<mazeSize;x++){
+   row.push(createCell(x,y));
+  }
+
+  maze.push(row);
+ }
+
+ function shuffle(array){
+  for(let i=array.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [array[i],array[j]] = [array[j],array[i]];
+  }
+
+  return array;
+ }
+
+ function visit(x,y){
+  const cell = maze[y][x];
+  cell.visited = true;
+
+  const options = shuffle([
+   {x:0,y:-1,current:"top",next:"bottom"},
+   {x:1,y:0,current:"right",next:"left"},
+   {x:0,y:1,current:"bottom",next:"top"},
+   {x:-1,y:0,current:"left",next:"right"}
+  ]);
+
+  for(const option of options){
+   const nx = x+option.x;
+   const ny = y+option.y;
+
+   if(
+    nx>=0 &&
+    ny>=0 &&
+    nx<mazeSize &&
+    ny<mazeSize &&
+    !maze[ny][nx].visited
+   ){
+    cell.walls[option.current] = false;
+    maze[ny][nx].walls[option.next] = false;
+    visit(nx,ny);
+   }
+  }
+ }
+
+ visit(0,0);
+
+ player = {
+  x:0,
+  y:0,
+  drawX:0,
+  drawY:0
+ };
+
+ exit = {
+  x:mazeSize-1,
+  y:mazeSize-1
+ };
+
+ history = [];
+ solution = [];
+
+ moving = false;
+ completed = false;
+
+ updateGameUI();
+ drawMaze();
+
+ showMessage("Swipe on the maze to move!");
+}
+
+/* =====================================
+   DRAW MAZE
+===================================== */
+
+function drawMaze(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ ctx.fillStyle = "#ffffff";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ for(let y=0;y<mazeSize;y++){
+  for(let x=0;x<mazeSize;x++){
+   const cell = maze[y][x];
+
+   const px = x*cellSize;
+   const py = y*cellSize;
+
+   if(x===0 && y===0){
+    ctx.fillStyle = "#dcfce7";
+    ctx.fillRect(px,py,cellSize,cellSize);
+   }
+
+   if(x===exit.x && y===exit.y){
+    ctx.fillStyle = "#bfdbfe";
+    ctx.fillRect(px,py,cellSize,cellSize);
+   }
+
+   ctx.strokeStyle = "#1e3a8a";
+   ctx.lineWidth = Math.max(2,cellSize*.075);
+   ctx.lineCap = "round";
+   ctx.beginPath();
+
+   if(cell.walls.top){
+    ctx.moveTo(px,py);
+    ctx.lineTo(px+cellSize,py);
+   }
+
+   if(cell.walls.right){
+    ctx.moveTo(px+cellSize,py);
+    ctx.lineTo(px+cellSize,py+cellSize);
+   }
+
+   if(cell.walls.bottom){
+    ctx.moveTo(px,py+cellSize);
+    ctx.lineTo(px+cellSize,py+cellSize);
+   }
+
+   if(cell.walls.left){
+    ctx.moveTo(px,py);
+    ctx.lineTo(px,py+cellSize);
+   }
+
+   ctx.stroke();
+  }
+ }
+
+ // Start marker
+ ctx.fillStyle = "#16a34a";
+ ctx.beginPath();
+ ctx.arc(
+  cellSize/2,
+  cellSize/2,
+  cellSize*.20,
+  0,
+  Math.PI*2
+ );
+ ctx.fill();
+
+ // Exit marker
+ ctx.fillStyle = "#2563eb";
+ ctx.beginPath();
+ ctx.arc(
+  exit.x*cellSize+cellSize/2,
+  exit.y*cellSize+cellSize/2,
+  cellSize*.25,
+  0,
+  Math.PI*2
+ );
+ ctx.fill();
+
+ // Player
+ ctx.fillStyle = "#f97316";
+ ctx.beginPath();
+ ctx.arc(
+  player.drawX*cellSize+cellSize/2,
+  player.drawY*cellSize+cellSize/2,
+  cellSize*.29,
+  0,
+  Math.PI*2
+ );
+ ctx.fill();
+
+ ctx.strokeStyle = "#ffffff";
+ ctx.lineWidth = 3;
+ ctx.stroke();
+}
+
+/* =====================================
+   PLAYER MOVEMENT
+===================================== */
+
+function canMove(direction){
+ const cell = maze[player.y][player.x];
+
+ if(!cell || cell.walls[direction.wall]){
+  return false;
+ }
+
+ const nx = player.x+direction.x;
+ const ny = player.y+direction.y;
+
+ return (
+  nx>=0 &&
+  ny>=0 &&
+  nx<mazeSize &&
+  ny<mazeSize
+ );
+}
+
+function movePlayer(name){
+ if(moving || completed) return;
+
+ const direction = directions[name];
+
+ if(!direction || !canMove(direction)){
+  showMessage("🚧 You cannot move through a wall!");
+  return;
+ }
+
+ history.push({
+  x:player.x,
+  y:player.y
+ });
+
+ player.x += direction.x;
+ player.y += direction.y;
+
+ solution = [];
+
+ animatePlayer();
+}
+
+/* =====================================
+   SMOOTH PLAYER ANIMATION
+===================================== */
+
+function animatePlayer(){
+ moving = true;
+
+ const startX = player.drawX;
+ const startY = player.drawY;
+
+ const endX = player.x;
+ const endY = player.y;
+
+ const startTime = performance.now();
+ const duration = 150;
+
+ function animate(now){
+  const progress = Math.min(
+   (now-startTime)/duration,
+   1
+  );
+
+  const ease = 1-Math.pow(1-progress,3);
+
+  player.drawX = startX+(endX-startX)*ease;
+  player.drawY = startY+(endY-startY)*ease;
+
+  drawMaze();
+
+  if(progress<1){
+   animationFrame = requestAnimationFrame(animate);
+  }else{
+   player.drawX = endX;
+   player.drawY = endY;
+
+   moving = false;
+   animationFrame = null;
+
+   drawMaze();
+
+   if(
+    player.x===exit.x &&
+    player.y===exit.y &&
+    !completed
+   ){
+    completeLevel();
+   }
+  }
+ }
+
+ animationFrame = requestAnimationFrame(animate);
+}
+
+/* =====================================
+   MOBILE FINGER SWIPE CONTROLS
+===================================== */
+
+let touchStartX = 0;
+let touchStartY = 0;
+let activePointerId = null;
+
+canvas.addEventListener("pointerdown",function(event){
+ if(event.pointerType==="mouse") return;
+
+ if(
+  !screens.game.classList.contains("active") ||
+  completed ||
+  moving
+ ){
+  return;
+ }
+
+ event.preventDefault();
+
+ touchStartX = event.clientX;
+ touchStartY = event.clientY;
+ activePointerId = event.pointerId;
+
+ if(canvas.setPointerCapture){
+  canvas.setPointerCapture(event.pointerId);
+ }
+});
+
+canvas.addEventListener("pointerup",function(event){
+ if(event.pointerType==="mouse") return;
+
+ if(activePointerId===null) return;
+ if(event.pointerId!==activePointerId) return;
+
+ event.preventDefault();
+ activePointerId = null;
+
+ const dx = event.clientX-touchStartX;
+ const dy = event.clientY-touchStartY;
+
+ const threshold = 20;
+
+ if(Math.max(Math.abs(dx),Math.abs(dy))<threshold){
+  return;
+ }
+
+ if(Math.abs(dx)>Math.abs(dy)){
+  movePlayer(dx>0 ? "right" : "left");
+ }else{
+  movePlayer(dy>0 ? "down" : "up");
+ }
+});
+
+canvas.addEventListener("pointercancel",function(event){
+ if(event.pointerId===activePointerId){
+  activePointerId = null;
+ }
+});
+
+/* =====================================
+   SHORTEST PATH FOR HINT
+===================================== */
+
+function findSolution(){
+ const queue = [{
+  x:player.x,
+  y:player.y,
+  path:[]
+ }];
+
+ const visited = new Set();
+
+ while(queue.length){
+  const current = queue.shift();
+  const key = current.x+","+current.y;
+
+  if(visited.has(key)) continue;
+  visited.add(key);
+
+  if(
+   current.x===exit.x &&
+   current.y===exit.y
+  ){
+   return current.path;
+  }
+
+  const cell = maze[current.y][current.x];
+
+  for(const [name,direction] of Object.entries(directions)){
+   if(!cell.walls[direction.wall]){
+    queue.push({
+     x:current.x+direction.x,
+     y:current.y+direction.y,
+     path:[...current.path,name]
+    });
+   }
+  }
+ }
+
+ return [];
+}
+
+/* =====================================
+   HINT
+===================================== */
+
+function showHint(){
+ if(completed || moving) return;
+
+ if(hints<=0){
+  showMessage("No hints remaining!");
+  return;
+ }
+
+ if(solution.length===0){
+  solution = findSolution();
+ }
+
+ if(solution.length===0) return;
+
+ const arrows = {
+  up:"⬆ UP",
+  down:"⬇ DOWN",
+  left:"⬅ LEFT",
+  right:"➡ RIGHT"
+ };
+
+ hints--;
+
+ updateGameUI();
+
+ showMessage("💡 Try moving: "+arrows[solution[0]]);
+}
+
+/* =====================================
+   UNDO
+===================================== */
+
+function undoMove(){
+ if(moving || completed) return;
+
+ if(history.length===0){
+  showMessage("Nothing to undo!");
+  return;
+ }
+
+ const previous = history.pop();
+
+ player.x = previous.x;
+ player.y = previous.y;
+
+ player.drawX = previous.x;
+ player.drawY = previous.y;
+
+ solution = [];
+
+ drawMaze();
+
+ showMessage("↩ Previous move restored.");
+}
+
+/* =====================================
+   RESTART
+===================================== */
+
+function restartLevel(){
+ if(animationFrame!==null){
+  cancelAnimationFrame(animationFrame);
+  animationFrame = null;
+ }
+
+ hints = 3;
+ generateMaze();
+
+ showMessage("New random maze generated!");
+}
+
+/* =====================================
+   LEVEL COMPLETION
+===================================== */
+
+function completeLevel(){
+ if(completed) return;
+
+ completed = true;
+
+ const firstCompletion = !completedLevels.includes(currentLevel);
+
+ if(firstCompletion){
+  score += 100;
+  completedLevels.push(currentLevel);
+ }
+
+ unlockedLevel = Math.max(
+  unlockedLevel,
+  Math.min(MAX_LEVEL,currentLevel+1)
+ );
+
+ saveProgress();
+ updateGameUI();
+
+ crazyGameplayStop();
+
+ document.getElementById("popupText").textContent =
+  firstCompletion
+   ? "Congratulations! You completed Level "+currentLevel+" and earned 100 points!"
+   : "Congratulations! You completed Level "+currentLevel+" again!";
+
+ document.getElementById("continueButton").textContent =
+  currentLevel===MAX_LEVEL
+   ? "VIEW LEVELS"
+   : "NEXT LEVELS →";
+
+ document.getElementById("popup").style.display = "flex";
+}
+
+/* =====================================
+   CONTINUE AFTER COMPLETION
+===================================== */
+
+function continueAfterLevel(){
+ document.getElementById("popup").style.display = "none";
+
+ selectedLevel = Math.min(
+  currentLevel+1,
+  MAX_LEVEL
+ );
+
+ renderLevels();
+ showScreen("levels");
+}
+
+/* =====================================
+   UI UPDATES
+===================================== */
+
+function updateGameUI(){
+ document.getElementById("score").textContent = score;
+ document.getElementById("hints").textContent = hints;
+
+ document.getElementById("levelTitle").textContent =
+  "Level "+currentLevel;
+}
+
+function showMessage(text){
+ document.getElementById("message").textContent = text;
+}
+
+/* =====================================
+   DESKTOP KEYBOARD CONTROLS
+===================================== */
+
+document.addEventListener("keydown",function(event){
+ const keys = {
+  ArrowUp:"up",
+  ArrowDown:"down",
+  ArrowLeft:"left",
+  ArrowRight:"right",
+  w:"up",
+  W:"up",
+  s:"down",
+  S:"down",
+  a:"left",
+  A:"left",
+  d:"right",
+  D:"right"
+ };
+
+ const direction = keys[event.key];
+
+ if(
+  direction &&
+  screens.game.classList.contains("active")
+ ){
+  event.preventDefault();
+  movePlayer(direction);
+ }
+});
+
+/* =====================================
+   BUTTON EVENTS
+===================================== */
+
+document.getElementById("startButton")
+ .addEventListener("click",openLevels);
+
+document.getElementById("backButton")
+ .addEventListener("click",openHome);
+
+document.getElementById("playButton")
+ .addEventListener("click",openGame);
+
+document.getElementById("levelsBackButton")
+ .addEventListener("click",openLevels);
+
+document.getElementById("continueButton")
+ .addEventListener("click",continueAfterLevel);
+
+document.getElementById("hintBtn")
+ .addEventListener("click",showHint);
+
+document.getElementById("undoBtn")
+ .addEventListener("click",undoMove);
+
+document.getElementById("restartBtn")
+ .addEventListener("click",restartLevel);
+
+document.getElementById("restartGameButton")
+ .addEventListener("click",restartLevel);
+
+/* =====================================
+   INITIALIZE GAME
+===================================== */
+
+async function initializeGame(){
+ const startButton = document.getElementById("startButton");
+
+ startButton.disabled = true;
+ startButton.textContent = "LOADING...";
+
+ // Initialize SDK before using its modules.
+ await initializeCrazyGamesSDK();
+
+ if(crazySdkReady){
+  // Measure actual initialization and initial data loading,
+  // not the time the player spends reading the splash screen.
+  crazyLoadingStart();
+ }
+
+ // Load progress before enabling the game.
+ loadSavedProgress();
+
+ selectedLevel = Math.min(
+  unlockedLevel,
+  MAX_LEVEL
+ );
+
+ renderLevels();
+
+ // The initial game UI and progress are ready.
+ if(crazySdkReady){
+  crazyLoadingStop();
+ }
+
+ startButton.disabled = false;
+ startButton.textContent = "START GAME →";
+
+ sdkLog("Game is ready.");
+}
+
+initializeGame();
+
+</script>
+
+</body>
+</html>
